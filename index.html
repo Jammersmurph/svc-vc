@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SVC-VC Link — Minecraft voice chat for Discord and Fluxer</title>
-<meta name="description" content="Connect Simple Voice Chat groups to Discord or Fluxer on a NeoForge Minecraft server. Includes self-hosted Fluxer setup and operator commands.">
+<meta name="description" content="Connect Simple Voice Chat groups to Discord or Fluxer on a NeoForge or Fabric Minecraft server. Includes self-hosted Fluxer setup and operator commands.">
 <meta name="theme-color" content="#101622">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo.png?v=ac9b79bb">
+<meta property="og:image" content="https://jammersmurph.github.io/svc-vc/logo.png?v=ac9b79bb">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +15,7 @@
 <a href="#setup">Setup</a><a href="#help">FAQ</a><a href="https://github.com/Jammersmurph/svc-vc/issues">Support ↗</a></nav></header>
 <main>
 <section class="hero">
-<div><small>NEOFORGE &nbsp; / &nbsp; MINECRAFT 1.21.1</small>
+<div><small>NEOFORGE + FABRIC &nbsp; / &nbsp; MINECRAFT 1.21.1</small>
 <h1>One group.<br><em>Both sides</em><br>of the game.</h1>
 <p>Talk to friends on Discord or Fluxer from your Minecraft Simple Voice Chat group. They can join the conversation without launching the game.</p>
 <a class="cta" href="#setup">Set up your server <span>↓</span></a></div>
@@ -32,9 +33,9 @@
 </section>
 <section id="setup">
 <small>OPERATOR GUIDE</small><h2>Connect your first group</h2>
-<p>These instructions cover the SVC-VC Link preview. You’ll need Java 21, NeoForge 21.1.x, Minecraft 1.21.1 and <a href="https://modrinth.com/plugin/simple-voice-chat">Simple Voice Chat</a>. Fluxer support requires a Linux x86-64 server.</p>
+<p>The universal preview runs on Minecraft 1.21.1 with Java 21. Use NeoForge 21.1.x or Fabric Loader 0.16.14+ with <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>. Install <a href="https://modrinth.com/plugin/simple-voice-chat">Simple Voice Chat</a> for your loader. Fluxer voice requires a Linux x86-64 server.</p>
 <ol>
-<li><h3>Install the server mod</h3><p>Stop the server, back up its configuration and put one SVC-VC Link JAR in <code>mods/</code>. Start it once to generate <code>config/svcvclink.json</code>. Upgrading? Leave the old files in place for automatic import.</p></li>
+<li><h3>Install the server mod</h3><p>Stop the server and back up its configuration. Remove any previous bridge JAR and put the universal SVC-VC Link JAR in <code>mods/</code>. Both loaders use the same file. Start once to generate <code>config/svcvclink.json</code>. Keep older configuration files for automatic import.</p></li>
 <li><h3>Choose a provider</h3><p>Create a voice category and copy the community and category IDs. You can enable both providers separately.</p>
 <details open><summary>Discord</summary>
 <p>Create a bot in the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>. Turn on <b>Server Members Intent</b> for every bot. In the <code>discord</code> section, set <code>guildId</code>, <code>categoryId</code> and <code>botTokens</code>. Save the file, then run:</p>
