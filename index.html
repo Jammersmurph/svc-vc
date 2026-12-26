@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="icon" href="logo.png?v=ac9b79bb">
 <meta property="og:image" content="https://jammersmurph.github.io/svc-vc/logo.png?v=ac9b79bb">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><nav><a class="brand" href="./"><img src="logo.png?v=ac9b79bb" alt="" width="40" height="40"> SVC-VC Link</a>
@@ -23,7 +23,7 @@
 <div><small class="badge">Minecraft 1.21.1 &nbsp; / &nbsp; NeoForge + Fabric</small>
 <h1>In the mines.<br><em>Still in the call.</em></h1>
 <p>Connect your Minecraft Simple Voice Chat group to <b>Discord</b> or <b>Fluxer</b>. Friends can join from a voice channel, even when they’re not playing.</p>
-<div class="actions"><a class="cta" href="#setup">Set up your server <span>↓</span></a><a href="#access">Get the preview ↗</a></div></div>
+<div class="actions"><a class="cta" href="https://github.com/Jammersmurph/SVC-VC-Link/releases/download/v0.2.0/SVC-VC-Link-1.21.1-0.2.0.jar">Download 0.2.0 <span>↓</span></a><a href="#setup">Setup guides →</a></div></div>
 <figure aria-label="Example group call with Minecraft, Discord and Fluxer participants">
 <div class="call"><div class="bar"><b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-5v16l-5-5H3zM15 8q4 4 0 8M18 5q7 7 0 14"/></svg> Base camp</b><small>3 IN GROUP</small></div>
 <div class="person"><img src="logo.png?v=ac9b79bb" alt=""><div>Alex<span>Minecraft</span></div><i></i></div>
@@ -38,23 +38,15 @@
 </section>
 <section id="setup">
 <small>OPERATOR GUIDE</small><h2>Connect your first group.</h2>
-<aside id="access"><b>Looking for the JAR?</b> The preview is distributed privately. <a href="https://github.com/Jammersmurph/svc-vc/issues/new?title=Preview%20access">Request access on GitHub ↗</a></aside>
-<p>The universal preview runs on Minecraft 1.21.1 with Java 21. Use NeoForge 21.1.x or Fabric Loader 0.16.14+ with <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>. Install <a href="https://modrinth.com/plugin/simple-voice-chat">Simple Voice Chat</a> for your loader. Fluxer voice requires a Linux x86-64 server.</p>
-<ol>
-<li><h3>Install the server mod</h3><p>Stop the server and back up its configuration. Remove any previous bridge JAR and put the universal SVC-VC Link JAR in <code>mods/</code>. Both loaders use the same file. Start once to generate <code>config/svcvclink.json</code>. Keep older configuration files for automatic import.</p></li>
-<li><h3>Choose a provider</h3><p>Create a voice category and copy the community and category IDs. You can enable both providers separately.</p>
-<details open><summary>Discord</summary>
-<p>Create a bot in the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>. Turn on <b>Server Members Intent</b> for every bot. In the <code>discord</code> section, set <code>guildId</code>, <code>categoryId</code> and <code>botTokens</code>. Save the file, then run:</p>
-<pre>/svcvc bot invite 1</pre><p>Approve the invite, then run:</p><pre>/svcvc config enabled true
-/svcvc bot list</pre></details>
-<details><summary>Fluxer &amp; self-hosted instances</summary>
-<p>Create a bot in your instance’s application settings. In the <code>fluxer</code> section, set <code>instance</code> to the HTTPS origin, <code>guildId</code>, <code>categoryId</code> and <code>botTokens</code>. Leave <code>apiUrl</code> and <code>gatewayUrl</code> blank for automatic discovery. Save and run:</p>
-<pre>/svcvc fluxer bot invite 1</pre><p>Approve the invite in Fluxer, then run:</p>
-<pre>/svcvc fluxer config enabled true
-/svcvc fluxer status</pre></details>
-<p>Keep bot tokens private. Enter them as a JSON list of quoted strings in the server file, never in player chat. Give the bots voice access and Change Nickname, and the first bot permission to manage channels and role overrides.</p></li>
-<li><h3>Test the connection</h3><p>Create a group in Minecraft. Join the matching voice channel from a separate account. Speak in both directions and check the speaking indicators. Use <code>/svcvc participants</code> to see external group members.</p></li>
-</ol>
+<p>Install the bridge once, then choose Discord, Fluxer or both.</p>
+<div class="guides">
+<a href="install.html"><small>START HERE</small><h3>Install the mod →</h3><p>One JAR for NeoForge and Fabric. Includes upgrades from 0.1.0.</p></a>
+<a href="discord.html"><small>DISCORD</small><h3>Connect Discord →</h3><p>Create an application, set the right intents and invite your first bot.</p></a>
+<a href="fluxer.html"><small>FLUXER</small><h3>Connect Fluxer →</h3><p>Link a Fluxer community and check voice in both directions.</p></a>
+<a href="self-hosted.html"><small>SELF-HOSTED</small><h3>Use your own instance →</h3><p>Configure discovery, custom endpoints and LiveKit voice.</p></a>
+<a href="bots.html"><small>CAPACITY</small><h3>Add more bots →</h3><p>Expand your pool as more Minecraft friends join the call.</p></a>
+</div>
+<p id="access"><a href="https://github.com/Jammersmurph/SVC-VC-Link/releases/tag/v0.2.0">Release notes &amp; checksums ↗</a> · <a href="https://github.com/Jammersmurph/SVC-VC-Link">Source code ↗</a></p>
 </section>
 <section id="help"><small>FAQ</small><h2>Common questions</h2>
 <details><summary>Do I need the bridge on my client?</summary><p>No. Minecraft players only need Simple Voice Chat. Friends on Discord or Fluxer just join the matching voice channel.</p></details>
@@ -64,18 +56,5 @@
 </section>
 <section class="support"><h2>Need a hand?</h2><p>Tell us your loader, mod version and what happened. Keep tokens and configuration files private.</p><a class="cta" href="https://github.com/Jammersmurph/svc-vc/issues">Visit support ↗</a></section>
 </main>
-<script>
-for (const block of document.querySelectorAll('pre')) {
-  const button = document.createElement('button');
-  button.textContent = 'Copy';
-  const commands = block.textContent;
-  button.onclick = async () => {
-    try { await navigator.clipboard.writeText(commands); button.textContent = 'Copied'; }
-    catch { button.textContent = 'Select text'; }
-    setTimeout(() => button.textContent = 'Copy', 2000);
-  };
-  block.append(button);
-}
-</script>
 <footer><b>© 2026 Jammersmurph</b><a href="https://polyformproject.org/licenses/shield/1.0.0">Mod license: PolyForm Shield 1.0.0 ↗</a><span>Not affiliated with Mojang or Microsoft.</span><a href="#">Back to top ↑</a></footer>
 </body></html>

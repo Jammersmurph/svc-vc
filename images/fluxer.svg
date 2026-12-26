@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
+<rect width="720" height="320" rx="12" fill="#101122"/>
+<rect x="28" y="29" width="328" height="262" rx="16" fill="#252641"/>
+<rect x="46" y="183" width="285" height="52" rx="9" fill="#39395c"/>
+<path d="M28 109h328M50 149l8 8 8-8" stroke="#8889a5" stroke-width="3" fill="none"/>
+<circle cx="76" cy="70" r="23" fill="#7460ed"/>
+<path d="M62 67q5-10 14-3t14-2m-28 15q5-10 14-3t14-2" stroke="white" fill="none" stroke-width="4" stroke-linecap="round"/>
+<path d="M70 205h7l9-7v22l-9-7h-7zm21-3q7 7 0 14" stroke="#e2e5fb" stroke-width="2" fill="none"/>
+<g fill="#faf9ff" font-size="24" font-family="sans-serif">
+<text x="114" y="78" font-weight="bold">Oak Valley</text>
+<text x="82" y="160" font-size="20" fill="#cbcbe5">MINECRAFT VOICE</text>
+<text x="107" y="217">Base camp</text>
+<g stroke="#80ffcb" stroke-width="3" fill="none"><path d="M310 70h116l-10-10m10 10-10 10M310 151h116l-10-10m10 10-10 10"/></g>
+<g fill="#80ffcb" font-family="monospace"><text x="454" y="77">guildId</text><text x="454" y="158">categoryId</text></g>
+<text x="454" y="225" fill="#b59bff" font-size="20">Created when the</text><text x="454" y="252" fill="#b59bff" font-size="20">group opens</text>
+<path d="M338 208h58v21h36" stroke="#b59bff" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+<rect width="720" height="330" rx="12" fill="#101122"/>
+<path d="M0 60h720M42 59v178h33M42 102h33M90 120v69h39M90 146h39M90 258v25h39" stroke="#4b4d74" fill="none" stroke-width="3"/>
+<path id="folder" d="M25 18h14l5 5h19v22H25z" fill="#b59bff"/>
+<use href="#folder" x="48" y="70"/><use href="#folder" x="48" y="205"/>
+<rect x="123" y="168" width="543" height="42" rx="9" fill="#173436"/>
+<g font-family="monospace" font-size="23" fill="#e6e5fc">
+<text x="83" y="40">Minecraft server</text>
+<text x="130" y="110">mods/</text>
+<text x="145" y="153">voicechat-… .jar</text>
+<text x="145" y="197" fill="#80ffcb">SVC-VC-Link-1.21.1-0.2.0.jar</text>
+<text x="130" y="245">config/</text>
+<text x="145" y="290">svcvclink.json</text>
+<text x="490" y="290" fill="#b59bff" font-size="18">FIRST START</text>
+<path d="M605 189h40m-40 0 12-11m-12 11 12 11" stroke="#80ffcb" stroke-width="3" fill="none"/>
+</g></svg>

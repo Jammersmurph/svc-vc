@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expand your bot pool · SVC-VC Link</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<script defer src="guide.js"></script></head>
+<body>
+<header><nav><a class="brand" href="./"><img src="logo.png" alt="" width="40" height="40">SVC-VC Link</a><a href="./#setup">All guides</a><a href="./#help">FAQ</a><a class="outline" href="https://github.com/Jammersmurph/svc-vc/issues">Support ↗</a></nav></header>
+<main class="guide">
+<small>BOT CAPACITY / 0.2.0</small>
+<h1>Add <em>more bots.</em></h1>
+<p>Each bot represents one Minecraft player at a time. Three players in one group and two in another need five bots on each platform you want to cover. People joining from Discord or Fluxer don’t use slots.</p>
+<figure><img src="images/01-bot-pool.png" alt="Eight separate Discord applications named SVC Link 1 through SVC Link 8"><figcaption>Eight applications cover eight simultaneous Minecraft participants on Discord.</figcaption></figure>
+<h2>1. Create another application</h2>
+<p>Repeat the bot creation steps for <a href="discord.html">Discord</a> or <a href="fluxer.html">Fluxer</a>. Each bot needs a unique token. Enable Server Members Intent on every Discord bot.</p>
+<h2>2. Add a slot</h2>
+<p>In the matching provider section of <code>config/svcvclink.json</code>, append the new token to <code>botTokens</code>. Keep existing entries in order. For example, your second slot looks like this:</p>
+<pre>"botTokens": ["FIRST_TOKEN", "SECOND_TOKEN"]</pre>
+<p>Save privately. Never paste tokens in chat. Run the matching set of commands below one at a time, approving the invite before enabling the extra slot.</p>
+<h2>3. Invite the new bot</h2>
+<p><b>Discord</b></p>
+<pre>/svcvc bot invite 2</pre><pre>/svcvc config maxBots 2</pre><pre>/svcvc reload</pre><pre>/svcvc bot list</pre>
+<p><b>Fluxer</b></p>
+<pre>/svcvc fluxer bot invite 2</pre><pre>/svcvc fluxer config maxBots 2</pre><pre>/svcvc fluxer reload</pre><pre>/svcvc fluxer bot list</pre>
+<p>Check that both slots are ready. Repeat with the next slot number up to 30 per provider. Join with two Minecraft players to verify both names appear in the matching channel.</p>
+<a class="cta" href="./#setup">All guides →</a>
+</main></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Fluxer · SVC-VC Link</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<script defer src="guide.js"></script></head>
+<body>
+<header><nav><a class="brand" href="./"><img src="logo.png" alt="" width="40" height="40">SVC-VC Link</a><a href="./#setup">All guides</a><a href="./#help">FAQ</a><a class="outline" href="https://github.com/Jammersmurph/svc-vc/issues">Support ↗</a></nav></header>
+<main class="guide">
+<small>FLUXER / 0.2.0</small>
+<h1>Connect <em>Fluxer.</em></h1>
+<p><a href="install.html">Install the bridge</a> on Linux x86-64. Hosted <a href="https://fluxer.com">Fluxer</a> is the default. For your own domain, <a href="self-hosted.html">configure the instance first</a>. Voice requires LiveKit.</p>
+<h2 id="bot">1. Create a bot on your instance</h2>
+<p>In Fluxer’s application settings, create a bot application, for example <b>SVC Link 1</b>. Leave the OAuth2 code grant requirement off. Copy the bot token privately. Use a token from the same instance as your community.</p>
+<h2>2. Choose a category</h2>
+<p>Create a category for the generated voice channels. Copy the community ID and category ID from their respective menus. Enable Developer Mode if the copy actions are hidden.</p>
+<figure><img src="images/fluxer.svg" alt="Example community maps to guildId and the Minecraft Voice category maps to categoryId. Base camp is a generated voice channel."><figcaption>Copy the category ID, not the ID of a call inside it.</figcaption></figure>
+<p>In <code>config/svcvclink.json</code>, update these fields inside the existing <code>fluxer</code> section. Replace the placeholders. Leave the other settings, including <code>owner</code> and <code>channelMappings</code>, intact.</p>
+<pre>"guildId": "COMMUNITY_ID",
+"categoryId": "CATEGORY_ID",
+"botTokens": ["FLUXER_BOT_TOKEN"]</pre>
+<aside>Save the raw token without a <code>Bot </code> prefix. Never paste it in Minecraft chat or share the configuration file.</aside>
+<h2>3. Invite and enable</h2>
+<p>Run this command as a Minecraft operator. Open the link and approve the invite in the correct community.</p>
+<pre>/svcvc fluxer bot invite 1</pre>
+<p>Allow View Channel, Connect, Speak and Change Nickname. The first bot also needs Manage Channels and Manage Roles to apply channel permissions.</p>
+<pre>/svcvc fluxer config maxBots 1</pre><pre>/svcvc fluxer config enabled true</pre><pre>/svcvc fluxer bot list</pre><pre>/svcvc fluxer status</pre>
+<h2>4. Check both directions</h2>
+<p>Start a Simple Voice Chat group. Have a friend join the matching Fluxer channel and confirm they hear you. Ask them to speak while you listen in Minecraft.</p>
+<aside><b>Missing incoming audio?</b> In 0.2.0, some Fluxer calls may not reach Minecraft. Compare <code>/svcvc fluxer status</code> before and after your friend speaks. Check that the voice connection and human participant counts are nonzero. <code>received</code> counts incoming frames; <code>sent</code> counts submissions to Simple Voice Chat, not confirmed playback. <a href="https://github.com/Jammersmurph/svc-vc/issues">Share the counters with support</a>.</aside>
+<a class="cta" href="bots.html">Add another bot →</a>
+</main></body></html>

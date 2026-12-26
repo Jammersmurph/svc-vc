@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Discord · SVC-VC Link</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<script defer src="guide.js"></script></head>
+<body>
+<header><nav><a class="brand" href="./"><img src="logo.png" alt="" width="40" height="40">SVC-VC Link</a><a href="./#setup">All guides</a><a href="./#help">FAQ</a><a class="outline" href="https://github.com/Jammersmurph/svc-vc/issues">Support ↗</a></nav></header>
+<main class="guide">
+<small>DISCORD / 0.2.0</small>
+<h1>Connect <em>Discord.</em></h1>
+<p><a href="install.html">Install the bridge</a> first. You’ll need access to your Minecraft server’s files and permission to invite bots to Discord.</p>
+<h2>1. Create an application</h2>
+<p>Open the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>, choose <b>New Application</b> and give it a name such as <b>SVC Link 1</b>.</p>
+<figure><img src="images/02-application-details.png" alt="Application name on the Discord General Information screen"><figcaption>Check the name under General Information.</figcaption></figure>
+<h2>2. Get the bot token</h2>
+<p>Open <b>Bot</b> in the sidebar. If you see <b>Add Bot</b>, select it.</p>
+<figure><img src="images/03-bot-menu.png" alt="Bot highlighted in the application settings sidebar"><figcaption>Open Bot, below OAuth2.</figcaption></figure>
+<figure><img loading="lazy" src="images/04-bot-profile.png" alt="Discord bot profile and token settings"><figcaption>Scroll past the profile to Token.</figcaption></figure>
+<p>Use <b>Reset Token</b> if necessary, then copy the new token privately. Resetting invalidates the previous one.</p>
+<figure><img loading="lazy" src="images/05-reset-token.png" alt="Reset Token button"><figcaption>Never post the token in chat, screenshots or support requests.</figcaption></figure>
+<h2>3. Enable Server Members Intent</h2>
+<p>Scroll to <b>Privileged Gateway Intents</b>. Enable <b>Server Members Intent</b> and save. Do this for every bot. Without it Discord rejects the connection with error 4014.</p>
+<figure><img loading="lazy" src="images/06-server-members-intent.png" alt="Server Members Intent switched on"><figcaption>Presence and Message Content intents are unnecessary.</figcaption></figure>
+<h2>4. Select the destination</h2>
+<p>Create a Discord category named <b>Minecraft Voice</b>. Allow the intended roles to view and connect. Enable <b>User Settings → Advanced → Developer Mode</b>, then right-click the server and the category to copy each ID.</p>
+<p>In <code>config/svcvclink.json</code>, edit these fields inside <code>discord</code>. Preserve the other fields. Replace the placeholders with quoted strings, using the raw token without a <code>Bot </code> prefix.</p>
+<pre>"guildId": "SERVER_ID",
+"categoryId": "CATEGORY_ID",
+"botTokens": ["BOT_TOKEN"]</pre>
+<h2>5. Invite and test</h2>
+<p>Save the file. As a Minecraft operator, request an invite:</p>
+<pre>/svcvc bot invite 1</pre>
+<p>Open the link and select the correct server. Approve View Channels, Connect, Speak and Change Nickname. The first bot also needs Manage Channels and Manage Roles for permission overrides. Administrator is unnecessary.</p>
+<pre>/svcvc config maxBots 1</pre><pre>/svcvc config enabled true</pre><pre>/svcvc bot list</pre><pre>/svcvc status</pre>
+<p>When the bot is ready, create a Simple Voice Chat group in Minecraft. Have a friend join the matching Discord channel. Speak both ways, then check the group list and individual volume controls.</p>
+<a class="cta" href="bots.html">Add another bot →</a>
+</main></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect self-hosted Fluxer · SVC-VC Link</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<script defer src="guide.js"></script></head>
+<body>
+<header><nav><a class="brand" href="./"><img src="logo.png" alt="" width="40" height="40">SVC-VC Link</a><a href="./#setup">All guides</a><a href="./#help">FAQ</a><a class="outline" href="https://github.com/Jammersmurph/svc-vc/issues">Support ↗</a></nav></header>
+<main class="guide">
+<small>SELF-HOSTED FLUXER / 0.2.0</small>
+<h1>Use your <em>own instance.</em></h1>
+<p>This connects an existing Fluxer community to a <a href="install.html">Minecraft server with the bridge installed</a>. The server must run Linux x86-64. Your instance must provide LiveKit voice; peer-to-peer rooms are unsupported.</p>
+<h2>1. Check your instance</h2>
+<p>Test voice between two accounts on your instance. Confirm the Minecraft host can reach your HTTPS origin and websocket gateway. Use an instance you trust with your bot credentials.</p>
+<figure><img src="images/discovery.svg" alt="Fluxer instance discovery supplies the API and gateway addresses. The gateway provides a LiveKit voice grant."><figcaption>The LiveKit address comes from the voice grant, not from the API URL setting.</figcaption></figure>
+<h2>2. Set the origin before adding bots</h2>
+<p>On a fresh installation, edit the following fields inside <code>fluxer</code> in <code>config/svcvclink.json</code>. Replace the example with the HTTPS origin, without a trailing path.</p>
+<pre>"instance": "https://chat.example.org",
+"apiUrl": "",
+"gatewayUrl": ""</pre>
+<p>The bridge reads <code>/.well-known/fluxer</code> from that origin. Leave both overrides empty when discovery is available.</p>
+<aside>Changing an existing instance? Empty the managed channels first, disable Fluxer and remove the old tokens. Never send a token from one instance to another.</aside>
+<h2>3. Only if discovery is unavailable</h2>
+<p>Ask your instance operator for both public endpoints. Set both values together. The mod adds the API version and gateway query parameters.</p>
+<pre>"apiUrl": "https://chat.example.org/api",
+"gatewayUrl": "wss://chat.example.org/gateway"</pre>
+<p>Save the file. Create your bot on this instance and follow the Fluxer instructions to invite it, enable the bridge and test voice.</p>
+<a class="cta" href="fluxer.html#bot">Create your Fluxer bot →</a>
+</main></body></html>

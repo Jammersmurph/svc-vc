@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360">
+<rect width="720" height="360" rx="12" fill="#101122"/>
+<g fill="#24213f" stroke="#655994" stroke-width="2">
+<rect x="98" y="20" width="524" height="82" rx="14"/>
+<rect x="34" y="157" width="298" height="78" rx="14"/>
+<rect x="388" y="157" width="298" height="78" rx="14"/>
+<rect x="388" y="282" width="298" height="58" rx="14" stroke="#80ffcb" fill="#163334"/></g>
+<path d="M360 102v27H183v27l-9-9m9 9 9-9M360 129h177v27l-9-9m9 9 9-9M537 235v46l-9-9m9 9 9-9" stroke-width="3" fill="none" stroke="#80ffcb"/>
+<g text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#f4f2ff">
+<text x="360" y="54">Your Fluxer instance</text>
+<text x="183" y="189">API</text><text x="537" y="189">Gateway</text>
+<text x="537" y="319" fill="#80ffcb">LiveKit voice</text>
+<g fill="#cfbfff" font-family="monospace" font-size="19" font-weight="normal">
+<text x="360" y="82">/.well-known/fluxer</text>
+<text x="183" y="216">HTTPS · apiUrl</text><text x="537" y="216">WSS · gatewayUrl</text>
+</g></g></svg>
