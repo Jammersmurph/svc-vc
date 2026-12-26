@@ -27,6 +27,7 @@
 <p>Allow View Channel, Connect, Speak and Change Nickname. The first bot also needs Manage Channels and Manage Roles to apply channel permissions.</p>
 <pre>/svcvc fluxer config enabled true</pre><pre>/svcvc fluxer bot list</pre><pre>/svcvc fluxer status</pre>
 <h2>4. Check both directions</h2>
+<p>In the 0.2.2 preview, <code>/svcvc fluxer config show</code> displays settings without tokens. Use <code>/svcvc fluxer config privateRoles list</code> to check which staff roles can join protected groups.</p>
 <p>Start a Simple Voice Chat group. Have a friend join the matching Fluxer channel and confirm they hear you. Ask them to speak while you listen in Minecraft.</p>
 <aside><b>Missing incoming audio?</b> Compare <code>/svcvc fluxer status</code> before and after your friend speaks. Check that both the voice connection and human participant counts are nonzero. <code>decoded</code> includes silence. <code>speech sent</code> counts non-silent frames submitted to Simple Voice Chat, not confirmed playback. If <code>invalid Opus</code> rises or you still hear nothing, <a href="https://github.com/Jammersmurph/svc-vc/issues">share both sets of counters with support</a>.</aside>
 <a class="cta" href="bots.html">Add another bot →</a>
