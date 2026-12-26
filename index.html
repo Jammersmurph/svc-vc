@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVC-VC Link — Minecraft voice chat for Discord and Fluxer</title>
+<meta name="description" content="Connect Simple Voice Chat groups to Discord or Fluxer on a NeoForge Minecraft server. Includes self-hosted Fluxer setup and operator commands.">
+<meta name="theme-color" content="#101622">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="./"><img src="logo.png" alt="" width="38" height="38"> SVC-VC Link</a>
+<a href="#setup">Setup</a><a href="#help">FAQ</a><a href="https://github.com/Jammersmurph/svc-vc/issues">Support ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>NEOFORGE &nbsp; / &nbsp; MINECRAFT 1.21.1</small>
+<h1>One group.<br><em>Both sides</em><br>of the game.</h1>
+<p>Talk to friends on Discord or Fluxer from your Minecraft Simple Voice Chat group. They can join the conversation without launching the game.</p>
+<a class="cta" href="#setup">Set up your server <span>↓</span></a></div>
+<figure aria-label="Example group call with Minecraft, Discord and Fluxer participants">
+<div class="call"><div class="bar"><b>◆ &nbsp; Base camp</b><small>3 IN CALL</small></div>
+<div class="person"><img src="logo.png" alt=""><div>Alex<span>Minecraft</span></div><i></i></div>
+<div class="person"><strong>D</strong><div>Moss<span>Discord</span></div><i></i></div>
+<div class="person"><strong>F</strong><div>River<span>Fluxer</span></div><i></i></div></div>
+<figcaption>Example group · Simple Voice Chat</figcaption></figure>
+</section>
+<section class="features">
+<div><b>Server-side only</b><p>Players keep their usual Simple Voice Chat client. No companion app or extra bridge service.</p></div>
+<div><b>Individual voices</b><p>See who’s talking and adjust each person’s volume in the familiar in-game group list.</p></div>
+<div><b>Your own instance</b><p>Use Discord, hosted Fluxer, or your community’s own Fluxer server with LiveKit voice.</p></div>
+</section>
+<section id="setup">
+<small>OPERATOR GUIDE</small><h2>Connect your first group</h2>
+<p>These instructions cover the SVC-VC Link preview. You’ll need Java 21, NeoForge 21.1.x, Minecraft 1.21.1 and <a href="https://modrinth.com/plugin/simple-voice-chat">Simple Voice Chat</a>. Fluxer support requires a Linux x86-64 server.</p>
+<ol>
+<li><h3>Install the server mod</h3><p>Stop the server, back up its configuration and put one SVC-VC Link JAR in <code>mods/</code>. Start it once to generate <code>config/svcvclink.json</code>. Upgrading? Leave the old files in place for automatic import.</p></li>
+<li><h3>Choose a provider</h3><p>Create a voice category and copy the community and category IDs. You can enable both providers separately.</p>
+<details open><summary>Discord</summary>
+<p>Create a bot in the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>. Turn on <b>Server Members Intent</b> for every bot. In the <code>discord</code> section, set <code>guildId</code>, <code>categoryId</code> and <code>botTokens</code>. Save the file, then run:</p>
+<pre>/svcvc bot invite 1</pre><p>Approve the invite, then run:</p><pre>/svcvc config enabled true
+/svcvc bot list</pre></details>
+<details><summary>Fluxer &amp; self-hosted instances</summary>
+<p>Create a bot in your instance’s application settings. In the <code>fluxer</code> section, set <code>instance</code> to the HTTPS origin, <code>guildId</code>, <code>categoryId</code> and <code>botTokens</code>. Leave <code>apiUrl</code> and <code>gatewayUrl</code> blank for automatic discovery. Save and run:</p>
+<pre>/svcvc fluxer bot invite 1</pre><p>Approve the invite in Fluxer, then run:</p>
+<pre>/svcvc fluxer config enabled true
+/svcvc fluxer status</pre></details>
+<p>Keep bot tokens private. Enter them as a JSON list of quoted strings in the server file, never in player chat. Give the bots voice access and Change Nickname, and the first bot permission to manage channels and role overrides.</p></li>
+<li><h3>Test the connection</h3><p>Create a group in Minecraft. Join the matching voice channel from a separate account. Speak in both directions and check the speaking indicators. Use <code>/svcvc participants</code> to see external group members.</p></li>
+</ol>
+</section>
+<section id="help"><small>FAQ</small><h2>Common questions</h2>
+<details><summary>Where do I get the mod?</summary><p>The preview is currently distributed privately. <a href="https://github.com/Jammersmurph/svc-vc/issues">Contact the project</a> for access or to report an issue. Don’t include credentials or private configuration files.</p></details>
+<details><summary>How many bots do I need?</summary><p>One per simultaneous Minecraft speaker, per provider, up to 30. External participants don’t use slots. Each bot temporarily uses the assigned player’s nickname.</p></details>
+<details><summary>Who can join a protected group?</summary><p>The bridge restricts the external channel to designated staff roles and bridge bots. Administrators can bypass these permissions. Minecraft passwords are never copied to the other platform.</p></details>
+<details><summary>Can Discord and Fluxer hear each other?</summary><p>Each platform connects to Minecraft. The mod does not relay Discord audio directly to Fluxer or vice versa.</p></details>
+</section>
+</main>
+<footer><b>SVC-VC Link</b><span>Independent project by Jammersmurph. Not affiliated with Mojang or Microsoft.</span><a href="#">Back to top ↑</a></footer>
+</body></html>
