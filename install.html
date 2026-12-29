@@ -30,7 +30,7 @@
 <p>Test a voice group between two players first. If it fails, check that your host allows Simple Voice Chat’s configured UDP port. Fluxer voice also requires a Linux x86-64 server.</p>
 <h2>2. Install the matching JAR</h2>
 <p>Stop Minecraft and back up <code>config/</code>. Remove any previous SVC-DVC-Link or SVC-VC Link JAR.</p>
-<p><b>Paper, Purpur and Spigot:</b> Put the Bukkit bridge and the <a href="https://modrinth.com/plugin/simple-voice-chat/versions?l=bukkit">Bukkit version of Simple Voice Chat</a> in <code>plugins/</code>. <b>Folia:</b> use the Folia bridge with that same voice chat plugin. Operators have <code>svcvclink.admin</code> by default.</p>
+<p><b>Paper, Purpur, Spigot and Folia:</b> Put the Bukkit bridge and the <a href="https://modrinth.com/plugin/simple-voice-chat/versions?l=bukkit">Bukkit version of Simple Voice Chat</a> in <code>plugins/</code>. The bridge detects Folia automatically. Operators have <code>svcvclink.admin</code> by default.</p>
 <figure><img src="images/install-plugin.svg" alt="Paper, Purpur and Spigot: both plugin JARs go in plugins; the bridge configuration is in config next to plugins."><figcaption>Plugin server layout after first start. Keep the JSON file private.</figcaption></figure>
 <p><b>Fabric, NeoForge and Forge:</b> Copy the matching bridge into the server’s <code>mods/</code> folder.</p>
 <figure><img src="images/install.svg" alt="Server folder tree: the bridge and Simple Voice Chat go in mods; svcvclink.json goes in config."><figcaption>Example server layout after the first start. Fabric also needs Fabric API.</figcaption></figure>
