@@ -1,35 +1,44 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Install on Paper, Purpur, Spigot, NeoForge or Fabric · SVC-VC Link</title>
-<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css?v=4">
+<title>Download a server mod or plugin · SVC-VC Link</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
-<script defer src="guide.js"></script></head>
+<script defer src="guide.js"></script><script defer src="downloads.js"></script></head>
 <body>
 <header><nav><a class="brand" href="./"><img src="logo.png" alt="" width="40" height="40">SVC-VC Link</a><a href="./#setup">All guides</a><a href="./#help">FAQ</a><a class="outline" href="https://github.com/Jammersmurph/svc-vc/issues">Support ↗</a></nav></header>
 <main class="guide">
-<small>SERVER INSTALLATION / 0.2.1</small>
+<small>SERVER INSTALLATION</small>
 <h1>Install the <em>bridge.</em></h1>
-<p>The stable 0.2.1 release supports NeoForge and Fabric on Minecraft 1.21.1. Players use their usual Simple Voice Chat client.</p>
-<a class="cta" href="https://github.com/Jammersmurph/SVC-VC-Link/releases/download/v0.2.1/SVC-VC-Link-1.21.1-0.2.1.jar">Download 0.2.1 ↓</a>
-<h2>0.2.2 preview: more servers</h2>
-<p>For Paper, Purpur, Spigot and additional modded versions, check the <a href="https://github.com/Jammersmurph/SVC-VC-Link/blob/dev/docs/COMPATIBILITY.md">version table</a> and get the <a href="https://github.com/Jammersmurph/SVC-VC-Link/releases">development build</a>. Use Java 21 or the newer Java version required by your server.</p>
-<p><b>Paper, Purpur and Spigot:</b> Stop the server. Put the preview JAR and the <a href="https://modrinth.com/plugin/simple-voice-chat/versions?l=bukkit">Bukkit version of Simple Voice Chat</a> in <code>plugins/</code>. Continue at step 3. The configuration is still <code>config/svcvclink.json</code>. Operators have <code>svcvclink.admin</code> by default.</p>
-<figure><img src="images/install-plugin.svg" alt="Paper, Purpur and Spigot: both plugin JARs go in plugins; the bridge configuration is in config next to plugins."><figcaption>Plugin server layout after first start. Keep the JSON file private.</figcaption></figure>
-<p><b>Fabric and NeoForge:</b> Install Simple Voice Chat for your Minecraft version and loader. Add Fabric API on Fabric. Continue at step 2.</p>
-<h2>1. Check the server (stable)</h2>
-<p>Use Minecraft 1.21.1 and Java 21. Choose the line that matches your server:</p>
-<ul><li><b>NeoForge 21.1.x:</b> install <a href="https://modrinth.com/plugin/simple-voice-chat">Simple Voice Chat</a> 2.6.x for NeoForge.</li>
-<li><b>Fabric Loader 0.16.14 or newer:</b> install <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> and <a href="https://modrinth.com/plugin/simple-voice-chat">Simple Voice Chat</a> 2.6.x for Fabric.</li></ul>
+<p>Install one bridge JAR on the server. Players keep their usual Simple Voice Chat client.</p>
+<section id="downloads" aria-labelledby="download-heading">
+<h2 id="download-heading">Choose a 0.3.0 preview</h2>
+<div id="picker" hidden>
+<div class="choices">
+<label>Server software<select id="platform"><option value="neoforge">NeoForge</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="paper">Paper</option><option value="purpur">Purpur</option><option value="spigot">Spigot</option><option value="folia">Folia</option></select></label>
+<label>Minecraft version<select id="game"></select></label>
+</div>
+<p id="requirement" aria-live="polite"></p>
+<div class="actions"><a class="cta" id="jar">Download JAR ↓</a><a id="checksum">SHA-256</a></div>
+</div>
+<p id="fallback"><a href="https://github.com/Jammersmurph/SVC-VC-Link/releases">Browse GitHub releases →</a></p>
+<p>See the <a href="https://github.com/Jammersmurph/SVC-VC-Link/blob/dev/docs/COMPATIBILITY.md">Minecraft and Simple Voice Chat version table</a>. Test the preview before updating a live server.</p>
+<p>Stable: <a href="https://github.com/Jammersmurph/SVC-VC-Link/releases/download/v0.2.1/SVC-VC-Link-1.21.1-0.2.1.jar">Download 0.2.1</a> for Minecraft 1.21.1 on NeoForge or Fabric.</p>
+</section>
+<h2>1. Check your server</h2>
+<p>Use Java 21 for Minecraft 1.x or Java 25 for 26.x. Install <a href="https://modrinth.com/plugin/simple-voice-chat/versions">Simple Voice Chat</a> for the same server software and game version. Fabric also requires <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</p>
 <p>Test a voice group between two players first. If it fails, check that your host allows Simple Voice Chat’s configured UDP port. Fluxer voice also requires a Linux x86-64 server.</p>
-<h2>2. Fabric and NeoForge: mods/</h2>
-<p>Stop Minecraft and back up <code>config/</code>. Remove any previous SVC-DVC-Link or SVC-VC Link JAR. Copy the new JAR into the server’s <code>mods/</code> folder.</p>
+<h2>2. Install the matching JAR</h2>
+<p>Stop Minecraft and back up <code>config/</code>. Remove any previous SVC-DVC-Link or SVC-VC Link JAR.</p>
+<p><b>Paper, Purpur and Spigot:</b> Put the Bukkit bridge and the <a href="https://modrinth.com/plugin/simple-voice-chat/versions?l=bukkit">Bukkit version of Simple Voice Chat</a> in <code>plugins/</code>. <b>Folia:</b> use the Folia bridge with that same voice chat plugin. Operators have <code>svcvclink.admin</code> by default.</p>
+<figure><img src="images/install-plugin.svg" alt="Paper, Purpur and Spigot: both plugin JARs go in plugins; the bridge configuration is in config next to plugins."><figcaption>Plugin server layout after first start. Keep the JSON file private.</figcaption></figure>
+<p><b>Fabric, NeoForge and Forge:</b> Copy the matching bridge into the server’s <code>mods/</code> folder.</p>
 <figure><img src="images/install.svg" alt="Server folder tree: the bridge and Simple Voice Chat go in mods; svcvclink.json goes in config."><figcaption>Example server layout after the first start. Fabric also needs Fabric API.</figcaption></figure>
 <aside><b>Upgrading from 0.1.0?</b> Leave the old configuration files where they are. On first launch the mod imports them if <code>config/svcvclink.json</code> doesn’t exist. The old <code>/svcdvc</code> commands still work.</aside>
 <h2>3. Start Minecraft</h2>
 <p>Check that <code>config/svcvclink.json</code> now exists. As an operator, run these commands one at a time. Omit the leading slash in the server console.</p>
 <pre>/svcvc status</pre><pre>/svcvc fluxer status</pre>
-<aside><b>0.2.2 preview:</b> Use <code>/svcvc discord status</code> or <code>/svcvc fluxer status</code>. Both platforms support <code>config</code>, <code>bot</code>, <code>status</code>, <code>sync</code> and <code>reload</code>. Run <code>/svcvc discord reload</code> or <code>/svcvc fluxer reload</code> to restart just that platform’s gateways. <code>/svcvc reload</code> reloads both.</aside>
+<aside><b>0.3.0 preview:</b> Use <code>/svcvc discord status</code> or <code>/svcvc fluxer status</code>. Both platforms support <code>config</code>, <code>bot</code>, <code>status</code>, <code>sync</code> and <code>reload</code>. Run <code>/svcvc discord reload</code> or <code>/svcvc fluxer reload</code> to restart just that platform’s gateways. <code>/svcvc reload</code> reloads both.</aside>
 <p>On a fresh install, disabled providers or zero ready bots are expected. Keep the configuration private: it will contain your bot tokens.</p>
 <h2>4. Pick a platform</h2>
 <p>You can enable both independently. Each connects to Minecraft, without forwarding Discord users directly to Fluxer or vice versa.</p>
