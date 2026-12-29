@@ -1,5 +1,5 @@
 // Pin the selector to the exact target matrix used for this preview.
-const revision = 'ab7e8c129735ca389bc574adce800067762cf339';
+const revision = '5d4ecd72ff23bc547c2949863a76b1b26a1b8608';
 const repository = 'Jammersmurph/SVC-VC-Link';
 const version = '0.3.0';
 const platform = document.querySelector('#platform');
@@ -10,12 +10,7 @@ function configure(targets) {
   function update() {
     const plugin = !!pluginVersions[platform.value];
     const loader = plugin ? 'bukkit' : platform.value;
-    let key = loader;
-    if (loader === 'fabric') {
-      const [mapping, group] = Object.entries(targets.fabric).find(([, versions]) => versions.includes(game.value));
-      key = `fabric-${group[0]}-${mapping === 'legacy' ? 'and' : 'to'}-${group.at(-1)}`;
-    }
-    const file = `SVC-VC-Link-${key}-${version}.jar`;
+    const file = `SVC-VC-Link-${loader}-${version}.jar`;
     const base = `https://github.com/${repository}/releases/download/dev-${revision.slice(0, 12)}`;
     const java = game.value.startsWith('26.') ? '25' : '21';
     document.querySelector('#requirement').textContent = plugin
