@@ -30,7 +30,7 @@
 <p>Test a voice group between two players first. If it fails, check that your host allows Simple Voice Chat’s configured UDP port. Fluxer voice also requires a Linux x86-64 server.</p>
 <h2>2. Install the matching JAR</h2>
 <p>Stop Minecraft and back up <code>config/</code>. Remove any previous SVC-DVC-Link or SVC-VC Link JAR.</p>
-<p><b>Paper, Purpur, Spigot and Folia:</b> Put the Bukkit bridge and the <a href="https://modrinth.com/plugin/simple-voice-chat/versions?l=bukkit">Bukkit version of Simple Voice Chat</a> in <code>plugins/</code>. The bridge detects Folia automatically. Operators have <code>svcvclink.admin</code> by default.</p>
+<p><b>Paper, Purpur, Spigot and Folia:</b> Put the Bukkit bridge and the <a href="https://modrinth.com/plugin/simple-voice-chat/versions?l=bukkit">Bukkit version of Simple Voice Chat</a> in <code>plugins/</code>. The bridge detects Folia automatically. In-game <code>/svcvc</code> commands require OP, including participant lists.</p>
 <figure><img src="images/install-plugin.svg" alt="Paper, Purpur and Spigot: both plugin JARs go in plugins; the bridge configuration is in config next to plugins."><figcaption>Plugin server layout after first start. Keep the JSON file private.</figcaption></figure>
 <p><b>Fabric, NeoForge and Forge:</b> Copy the matching bridge into the server’s <code>mods/</code> folder.</p>
 <figure><img src="images/install.svg" alt="Server folder tree: the bridge and Simple Voice Chat go in mods; svcvclink.json goes in config."><figcaption>Example server layout after the first start. Fabric also needs Fabric API.</figcaption></figure>
@@ -38,7 +38,7 @@
 <h2>3. Start Minecraft</h2>
 <p>Check that <code>config/svcvclink.json</code> now exists. As an operator, run these commands one at a time. Omit the leading slash in the server console.</p>
 <pre>/svcvc discord status</pre><pre>/svcvc fluxer status</pre>
-<aside><b>0.3.0 preview:</b> Both platforms support <code>config</code>, <code>bot</code>, <code>status</code>, <code>sync</code> and <code>reload</code>. Run <code>/svcvc discord reload</code> or <code>/svcvc fluxer reload</code> to restart just that platform’s gateways. Use <code>/svcvc discord participants</code> or <code>/svcvc fluxer participants</code> to see callers in your group. Operators can append <code>groups</code> for counts or <code>settings</code> for that platform’s display options.</aside>
+<aside><b>0.3.0 preview:</b> All <code>/svcvc</code> commands require operator access in game. Both platforms support <code>config</code>, <code>bot</code>, <code>status</code>, <code>sync</code> and <code>reload</code>. Run <code>/svcvc discord reload</code> or <code>/svcvc fluxer reload</code> to restart just that platform’s gateways. Use <code>/svcvc discord participants</code> or <code>/svcvc fluxer participants</code> to see callers in your group. Operators can append <code>groups</code> for counts or <code>settings</code> for that platform’s display options.</aside>
 <p>On a fresh install, disabled providers or zero ready bots are expected. Keep the configuration private: it will contain your bot tokens.</p>
 <h2>4. Pick a platform</h2>
 <p>You can enable both independently. Each connects to Minecraft, without forwarding Discord users directly to Fluxer or vice versa.</p>
