@@ -8,7 +8,7 @@
 <body>
 <header><nav><a class="brand" href="./"><img src="logo.png" alt="" width="40" height="40">SVC-VC Link</a><a href="./#setup">All guides</a><a href="./#help">FAQ</a><a class="outline" href="https://github.com/Jammersmurph/svc-vc/issues">Support ↗</a></nav></header>
 <main class="guide">
-<small>DISCORD / 0.2.1</small>
+<small>DISCORD / 0.3.0 preview</small>
 <h1>Connect <em>Discord.</em></h1>
 <p><a href="install.html">Install the bridge</a> first. You’ll need access to your Minecraft server’s files and permission to invite bots to Discord.</p>
 <h2>1. Create an application</h2>
@@ -30,11 +30,11 @@
 "categoryId": "CATEGORY_ID",
 "botTokens": ["BOT_TOKEN"]</pre>
 <h2>5. Invite and test</h2>
-<aside><b>Using the 0.2.2 preview?</b> Use <code>/svcvc discord</code> for Discord commands, for example <code>/svcvc discord config show</code> and <code>/svcvc discord bot invite 1</code>. The shorter commands below still work on both versions.</aside>
+<aside>Use <code>/svcvc discord config show</code> to check the saved Discord settings without displaying tokens.</aside>
 <p>Save the file. As a Minecraft operator, request an invite:</p>
-<pre>/svcvc bot invite 1</pre>
+<pre>/svcvc discord bot invite 1</pre>
 <p>Open the link and select the correct server. Approve View Channels, Connect, Speak and Change Nickname. The first bot also needs Manage Channels and Manage Roles for permission overrides. Administrator is unnecessary.</p>
-<pre>/svcvc config enabled true</pre><pre>/svcvc bot list</pre><pre>/svcvc status</pre>
+<pre>/svcvc discord config enabled true</pre><pre>/svcvc discord bot list</pre><pre>/svcvc discord status</pre>
 <p>When the bot is ready, create a Simple Voice Chat group in Minecraft. Have a friend join the matching Discord channel. Speak both ways, then check the group list and individual volume controls.</p>
 <a class="cta" href="bots.html">Add another bot →</a>
 </main></body></html>
