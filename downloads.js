@@ -1,5 +1,5 @@
 // Pin the selector to the exact target matrix used for this preview.
-const revision = '22f0bff32bb5d6c53f0f55837ca382e8d066f060';
+const revision = '80f9905215c7ecf640fee97c4154a5611ee3f0d8';
 const repository = 'Jammersmurph/SVC-VC-Link';
 const version = '0.3.0';
 const platform = document.querySelector('#platform');

@@ -43,4 +43,17 @@
 <h2>4. Pick a platform</h2>
 <p>You can enable both independently. Each connects to Minecraft, without forwarding Discord users directly to Fluxer or vice versa.</p>
 <div class="actions"><a class="cta" href="discord.html">Discord →</a><a href="fluxer.html">Fluxer →</a><a href="self-hosted.html">Self-hosted Fluxer →</a></div>
+<h2 id="players">5. Try player commands</h2>
+<p>In the 0.3.0 preview, anyone can run <code>/vc</code> for help. With Simple Voice Chat installed, use your usual group screen or try these commands.</p>
+<pre>/vc group list
+/vc group create "Build crew" "" isolated true
+/vc group info
+/vc group leave</pre>
+<p>This creates an isolated group with no password. The final <code>true</code> keeps the group available after everyone leaves, until removal or server restart. Use the number from <code>/vc group list</code> with <code>/vc group join &lt;id&gt;</code>. The creator or an operator can use <code>/vc group remove &lt;id&gt;</code> once the group is empty.</p>
+<aside>Command history and logs can retain passwords. Use the native group screen for sensitive passwords.</aside>
+<h3>Playing without the client mod?</h3>
+<p>Choose one platform and replace <code>&lt;userId&gt;</code> with your own numeric user ID. The account you choose can hear nearby players and speak as you.</p>
+<pre>/vc discord start &lt;userId&gt;
+/vc fluxer start &lt;userId&gt;</pre>
+<p>Join the channel named in Minecraft within a minute. Use <code>/vc whisper</code> to toggle whispering. Run <code>/vc discord stop</code> or <code>/vc fluxer stop</code> to release your bot. On either platform, replace <code>stop</code> with <code>status</code> to see your session, <code>participants</code> to see callers in your group, or <code>start</code> to restart the current session.</p>
 </main></body></html>
